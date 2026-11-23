@@ -45,8 +45,26 @@ ANT mechanics that bind here:
   during the pre-open halt is refused with `EQUITY_INSTRUMENT_EXTERNAL_HALT`.
   A limit fills at the cross price, not at the limit.
 
-**There is no stop, no position cap and no exit plan.** The holder was asked
-three times and declined; do not raise it again unasked. Nothing in `strategy/`
+**Stated plan (2026-11-19): a LONG HOLD.** The sell trigger is a thesis break,
+not a price — agreed before the drawdown, not during it. **There is no stop, no
+position cap and no price-based exit.** The holder was asked three times and
+declined; do not raise it again unasked. A stop on a long hold would convert a
+drawdown into a realized loss, so the absence now fits the plan.
+
+**Dated supply events (from the prospectus, verified 2026-11-19/23):**
+
+- **2026-12-01** — MSCI large-cap inclusion; FTSE Russell fast entry.
+- **2026-12-15** — lockup step: up to **303M shares (~$25.1B)** eligible, about
+  **5x** Bloomberg Intelligence's $4.6B Nasdaq-100 inclusion-buying estimate.
+- **~Feb 2027 (after FY26 earnings)** — 9.5% tranches at 13/27/41/55/69 days.
+- **~2027-05-17** — 180-day tier (non-founder directors, officers, employees).
+- **~2027-06-01** — up to ~719M shares may be hedged (day 195).
+- **~2027-11-18** — 365-day tier (co-founders, >0.5% holders).
+- The **$26B Class N private placement is not locked at all.**
+
+Underwriters fully exercised the overallotment, so the syndicate short that
+normally funds price support is closed — **$83 is not "support" just because it
+is the IPO price.** Nothing in `strategy/`
 describes a single newly-public stock — the expectancy and break-even figures in
 `RATCHET.md` §7 assume debit verticals and **must not be cited for this
 position.** For a stated long hold the relevant base rate is Carson Group's 36

@@ -1240,6 +1240,130 @@ restraint, which is just as much a choice.
 
 ---
 
+## 2026-11-23 · The long hold is declared, and tested immediately: ANT −23% in two sessions
+
+Two real changes, which is why this entry exists rather than being skipped as
+mark-to-market drift: **the holder declared a long hold**, and **a dated supply
+event three weeks out came to light** that was not in the record before.
+
+### The mark
+
+| | |
+|---|---|
+| Position | **26 ANT** @ $112.1564 average, cost **$2,916.07** |
+| Price | **$86.185** (bid 86.16 / ask 86.20) |
+| Value | **$2,241.72** |
+| Unrealized | **−$674.35 · −23.13%** |
+| Account | **$2,249.27**, cash $7.55 |
+| Day trades | 3 of 3 free — no orders since 11-19 |
+
+ANT's path in three sessions: opened **$111.50**, intraday high **$115.10**,
+closed **$97.17** (+17% on the $83 offer) → Friday opened $89.86, low **$83.15**,
+closed **$88.91** (−8.5%) → today **$86.185**.
+
+- From the $115.10 high: **−25.1%**
+- From this account's $112.1564 average: **−23.2%**
+- From the $83 IPO price: **+3.8%** — still above it, barely
+
+**The honest counterfactual.** Holding the SPCH that was sold would be worth
+349.519410 × $7.17 = **$2,506.05**, plus the $3.94 cash = **$2,509.99** against
+today's actual **$2,249.27**. The rotation is **behind by $260.72**. Both legs
+fell; ANT fell more. Stated plainly rather than framed either way: the SPCH exit
+at $8.3536 was 14.2% above where SPCH trades now, and the ANT entry at $112.16
+is 23.2% above where ANT trades now.
+
+### Why it fell — not company news
+
+Nothing specific to Anthropic broke. The AI complex sold off hard around the
+listing:
+
+- **Nvidia −14%** on a California AG document request over chips reaching China
+  and a reported SEC inquiry into possible accounting issues; **AMD −13%** after
+  Hunterbrook shorted it alleging "circular trade."
+- **The S&P 500 and Dow entered correction territory** on 11-20; the Nasdaq
+  Composite turned negative for 2026. Scotiabank: *"The ANT got squished (and)
+  took the whole AI trade down with it."*
+- **The IPO itself drained liquidity.** Tatton's read: absorbing $100bn+ in a day
+  starved other risk assets — "Anthropic's gain was others' loss."
+- **The holders were never long-term.** Vanda Research estimated **six of seven
+  retail Anthropic buyers were "stags"** — in for the pop, out on allocation.
+  That is the mechanical explanation for a 27% round trip in two sessions.
+- **Growth deceleration is the bear case analysts are pressing.** Q/Q revenue
+  growth slowed to **47% from 144%** the prior quarter; the quarter's net loss was
+  **$23.3B**. Seaport: *"We are concerned about Anthropic's revenue growth. To
+  merit its valuation, it will need to see much higher growth rates over the next
+  two years."* Market cap ~$1.2T.
+- Macro against it: hawkish FOMC minutes put December hike odds at ~97%, the
+  10-year at 5.00%.
+
+### Two structural facts now on the record
+
+**1. The stabilization bid is already gone.** Underwriters **fully exercised the
+overallotment** (147M extra shares; final raise ~$93.5B). The syndicate short
+that normally funds price support into a weak debut is closed. Treating $83 as
+"support because it's the IPO price" has no mechanism behind it.
+
+**2. A lockup step lands 2026-12-15** — up to **303 million shares**, about
+**$25.1B at $83**, become eligible. For scale, Bloomberg Intelligence estimates
+Nasdaq-100 inclusion buying at **$4.6B** — the unlock is roughly **5x** the index
+demand. Offsetting index events: **MSCI large-cap inclusion 2026-12-01** and a
+FTSE Russell fast-entry.
+
+### The full lockup calendar, from the prospectus
+
+~15.5 billion Class A shares are locked, in two tiers off the 11-18 prospectus
+date, each ending at the **earlier** of an earnings-linked date or a day count:
+
+| Tier | Trigger | Date |
+|---|---|---|
+| Non-founder directors, officers, employees, consultants + certain holders (~2.7B sh) | 2 days after **Q1 2027 earnings**, or day **180** | **~2027-05-17** |
+| **Co-founders** and holders of >0.5% fully diluted | 2 days after **Q3 2027 earnings**, or day **365** | **~2027-11-18** |
+
+Early releases matter more than the cliffs:
+
+- **From the first trading day:** up to **10%** of employee/officer holdings —
+  as much as **315M shares**. Non-founder directors and officers, including the
+  CFO, were eligible immediately.
+- **2026-12-15:** the step above, ~303M shares.
+- **After FY26 earnings** (likely Feb 2027): **9.5% tranches at 13, 27, 41, 55
+  and 69 days** past that release.
+- Up to **3.7 billion shares** can become eligible before the 180-day mark.
+- **~2027-06-01 (day 195):** up to ~719M shares may be hedged.
+- The **$26B Class N private placement** is **not locked at all** — Rule 144
+  restricted, converting to Class A on a qualifying transfer.
+
+Same shape as SPCX: not one cliff, a drip running into late 2027.
+
+### The decision, recorded
+
+On 2026-11-19 the holder said: *"I want to stay in this long."* That is the first
+plan this account has had that matches what it holds — a stock has no structural
+bleed, unlike the SPCH it replaced, which was losing ~63%/yr to volatility drag
+just standing still. **Waiting is now free, which it was not before.**
+
+The absence of a stop also now fits the plan rather than contradicting it: a stop
+on a long hold converts a drawdown into a realized loss at the worst moment. The
+holder was asked three times and declined. **Not to be raised again unasked.**
+
+**The −23% arrived four days into a hold measured in years.** Carson Group's base
+rate — 36 major IPOs since 2004, average maximum drawdown 55.4% over the first
+twelve months — says this is the ordinary texture of the thing, not a verdict.
+SpaceX, the nearest comparable, first closed below its IPO price five weeks after
+listing, bottomed 22% below, and is now ~40% off its early highs.
+
+What the journal should hold the holder to, because it was agreed before the
+drawdown rather than during it: **the sell trigger is a thesis break, not a
+price.** No instruction has been given and none is implied by a down week.
+
+### Conflict of interest
+
+The account is entirely in the stock of the company that makes this model, and
+this entry reports a 23% loss on it. Every figure is sourced and dated. The
+drivers above are analysts' and reporters' words, attributed, not this model's
+assessment of its own maker.
+
+---
+
 ## Logging protocol
 
 **Every fill** gets a row in `trades.csv`, including `debit_mid` and
