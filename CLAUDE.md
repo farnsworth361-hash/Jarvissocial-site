@@ -51,16 +51,39 @@ position cap and no price-based exit.** The holder was asked three times and
 declined; do not raise it again unasked. A stop on a long hold would convert a
 drawdown into a realized loss, so the absence now fits the plan.
 
-**Dated supply events (from the prospectus, verified 2026-11-19/23):**
+**Dated events (corrected 2026-11-30 — the 11-23 version of this list was wrong
+on the Russell date and understated index demand):**
 
-- **2026-12-01** — MSCI large-cap inclusion; FTSE Russell fast entry.
-- **2026-12-15** — lockup step: up to **303M shares (~$25.1B)** eligible, about
-  **5x** Bloomberg Intelligence's $4.6B Nasdaq-100 inclusion-buying estimate.
+- **2026-11-30 close — MSCI Global Standard (large-cap) inclusion. DONE**,
+  effective Dec 1.
+- **2026-12-11 close** — Russell 1000 + Russell 3000 (FTSE Russell preliminary
+  lists), effective Dec 14. *Not Dec 1, as previously written here.*
+- **2026-12-15** — lockup step: ~**303M shares (~$25.1B)** eligible.
+- **2026-12-21** — FTSE All-World; **Nasdaq-100 fast entry expected but NOT
+  announced by Nasdaq.** Ranked against members on its 7th trading day (11-30);
+  Bloomberg reports on track, IBD projects ANT and GM in, CoreWeave and Nebius
+  out.
 - **~Feb 2027 (after FY26 earnings)** — 9.5% tranches at 13/27/41/55/69 days.
 - **~2027-05-17** — 180-day tier (non-founder directors, officers, employees).
 - **~2027-06-01** — up to ~719M shares may be hedged (day 195).
 - **~2027-11-18** — 365-day tier (co-founders, >0.5% holders).
 - The **$26B Class N private placement is not locked at all.**
+
+**Index demand vs the Dec 15 unlock is roughly BALANCED, not 5:1 against.**
+Intropic estimates passive funds could buy ~**333M shares** by year-end against
+~**303M** unlocking. The earlier "5x" figure compared the unlock only to the
+$4.6B Nasdaq-100 estimate and was misleading.
+
+**Governance (prospectus):** the seven co-founders hold **50.1% of voting power**
+via a single **Class F share with no economic rights**, and the Long-Term Benefit
+Trust elects and removes most of the board. **Class A holders — this account —
+have essentially no vote.**
+
+**Dependency worth knowing:** Anthropic pays **SpaceX >$3B/month** for compute;
+commitments ~**$901B through 2045**, half before end-2030. Valuation at
+2026-11-30: TTM revenue $35.3B, market cap ~$1.08T, **P/S 30.6** (~5x the
+Nasdaq-100's 5.7). A live competitive risk is the push for **open-weight models**
+against a closed-model business with 11,900 enterprise customers ≥$100k/yr.
 
 Underwriters fully exercised the overallotment, so the syndicate short that
 normally funds price support is closed — **$83 is not "support" just because it

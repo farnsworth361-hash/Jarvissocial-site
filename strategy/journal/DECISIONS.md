@@ -1364,6 +1364,119 @@ assessment of its own maker.
 
 ---
 
+## 2026-11-30 · MSCI inclusion lands, ANT +21% on the week — and the event calendar in this repo was wrong
+
+Journalled not for the price move but because **a dated event came to pass**, the
+**index calendar recorded here was materially wrong**, and **new thesis-relevant
+facts** appeared. Mark-to-market alone would not have earned an entry.
+
+### The mark
+
+| | |
+|---|---|
+| Position | **26 ANT** @ $112.1564 average, cost **$2,916.07** |
+| Price | **$104.70** (bid 104.68 / ask 104.74) |
+| Value | **$2,721.94** |
+| Unrealized | **−$194.13 · −6.66%** |
+| Account | **$2,729.49**, cash $7.55 |
+| Week | **+$480.22 · +21.35%** (from $2,249.27) |
+| Day trades | 3 of 3 free — no orders since 11-19 |
+
+ANT: **+13.95%** today off Friday's $91.88 close, **+21.48%** on the week from
+$86.185. Now **+26.1%** above the $83 IPO price, **−9.0%** from the $115.10 high,
+**−6.65%** from this account's average. The −23.13% drawdown recorded a week ago
+has recovered to −6.66% without a single order being placed.
+
+### CORRECTION to the dated-events list in CLAUDE.md
+
+Two errors in what was written here on 11-23, both now fixed:
+
+**1. "FTSE Russell fast entry 2026-12-01" was wrong.** Per FTSE Russell's
+preliminary lists, ANT joins the **Russell 1000 and Russell 3000 after the close
+on Dec 11**, effective **Dec 14** — with Shopify, NXP and Teva among the others.
+The **FTSE All-World / Global Equity Index Series** entry is **Dec 21**.
+
+**2. The "5x" framing understated the index demand.** That figure compared the
+303M-share unlock only against Bloomberg Intelligence's $4.6B Nasdaq-100 estimate.
+Across *all* the index events, index analytics firm **Intropic estimates passive
+funds could buy ~333 million shares by year-end** against the **~303 million**
+unlocking on Dec 15 — Tikr's read: *"On paper, it roughly cancels out the index
+buying."* The honest statement is **roughly balanced**, not 5:1 against.
+
+The corrected calendar:
+
+| Date | Event | Status |
+|---|---|---|
+| **2026-11-30 close** | **MSCI Global Standard (large-cap) inclusion** | **DONE**, effective Dec 1 |
+| 2026-12-11 close | Russell 1000 + Russell 3000 | preliminary lists |
+| **2026-12-15** | **Lockup step: ~303M shares (~$25.1B)** | confirmed in prospectus |
+| 2026-12-21 | FTSE All-World; **Nasdaq-100 fast entry** | **Nasdaq has NOT announced** |
+
+On the Nasdaq-100: ANT was ranked against members on its seventh trading day,
+**today**, under the fast-entry rule. Bloomberg reports it is on track for the
+Dec 21 open; IBD projects ANT and General Motors in, **CoreWeave and Nebius out**.
+Treat it as expected, not confirmed.
+
+### Why it rallied — attributed, not asserted
+
+- **MSCI effective date**, plus the Russell and Nasdaq-100 bets above.
+- **A violent AI-sector rebound.** Jensen Huang was reinstated as NVIDIA CEO;
+  NVDA rose **31.5%** in a day — its best in 23 years, ~**$950B** of market value,
+  the largest single-day gain any company has recorded. The Dow had its best week
+  since 2022 (+5.64%), the S&P +6.60%, the Nasdaq-100 +5.85%.
+- **Two revenue calls.** GF Securities' Jeff Pu put the annualised run rate near
+  **$89.1B** entering December, with Q4 consensus **$21.8B** (+28% q/q). Leopold
+  Aschenbrenner's fund argued revenue is "plausibly approaching $1T."
+- Dario Amodei's proposed AI safety framework was cited as supporting sentiment.
+
+**Counter-current worth recording:** Huang's return initially *hurt* ANT, because
+he champions **open-weight models** — a direct challenge to a closed-model
+business with **11,900 enterprise customers spending ≥$100k/yr**. The rebound and
+the competitive threat arrived in the same week from the same event.
+
+### New thesis-relevant facts
+
+- **Anthropic pays SpaceX more than $3 billion a month** for compute. SpaceX's
+  Super Intelligence segment took **$7.56B** in Q3, up from $2.56B in Q2. The
+  position sold on 11-19 funded a stake in this company's largest compute
+  landlord's customer — recorded for the irony and for the dependency.
+- **Valuation:** TTM revenue **$35.3B**, market cap **$1.08T** → **P/S 30.6**,
+  about **5x the Nasdaq-100's 5.7**. 2027 revenue growth is forecast to slow to
+  **137%**. FactSet expects ~$54B of 2026 revenue.
+- **Commitments ~$901B through 2045**, half of it before the end of 2030.
+- **Governance, now concrete:** the seven co-founders hold **50.1% of voting
+  power** through a single **Class F share with no economic rights**, and the
+  Long-Term Benefit Trust elects and removes the majority of the board. Class A
+  holders — this account — have essentially no vote. Each co-founder sold 3.38M
+  shares in the offering, **~$1.96B across the seven**.
+- **Securities lending is already live:** 24.8M shares on loan within a week of
+  listing, 107.5M lendable, 19.4% utilisation, 66bp average fee. Already held in
+  **80+ ETFs**. Final gross proceeds ~**$119.5B** ($93.5B public + $26B private).
+
+**None of this is a thesis break.** Growth deceleration and the commitment load
+were known and are in the 11-23 entry. The genuinely new risks are the
+open-weight competitive threat and the formalised absence of shareholder voting
+power. Both are facts about what was bought, not reasons to sell that the holder
+set — the stated trigger remains a thesis break, not a price.
+
+### Unchanged
+
+No orders since 11-19. No options. `human_must_approve_trades` still **false**.
+`pending_deposits` **$0** — the $250,000 has not arrived. No insider-sale filing,
+Form 144 or secondary found. No order this session did not place.
+
+The holder has still not answered on moving the checks to **monthly plus
+event-driven**. Given Dec 11, Dec 15 and Dec 21 all land inside three weeks,
+weekly remains the right cadence through year-end regardless.
+
+### Conflict of interest
+
+The account is entirely in the stock of the company that makes this model, and
+this entry reports a 21% weekly gain on it. Every figure is sourced and dated;
+the drivers are named analysts', reporters' and index providers' words.
+
+---
+
 ## Logging protocol
 
 **Every fill** gets a row in `trades.csv`, including `debit_mid` and
