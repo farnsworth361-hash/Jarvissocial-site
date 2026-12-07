@@ -51,51 +51,51 @@ position cap and no price-based exit.** The holder was asked three times and
 declined; do not raise it again unasked. A stop on a long hold would convert a
 drawdown into a realized loss, so the absence now fits the plan.
 
-**Dated events (corrected 2026-11-30 — the 11-23 version of this list was wrong
-on the Russell date and understated index demand):**
+**Dated events (updated 2026-12-07):**
 
-- **2026-11-30 close — MSCI Global Standard (large-cap) inclusion. DONE**,
-  effective Dec 1.
-- **2026-12-11 close** — Russell 1000 + Russell 3000 (FTSE Russell preliminary
-  lists), effective Dec 14. *Not Dec 1, as previously written here.*
-- **2026-12-15** — lockup step: ~**303M shares (~$25.1B)** eligible.
-- **2026-12-21** — FTSE All-World; **Nasdaq-100 fast entry expected but NOT
-  announced by Nasdaq.** Ranked against members on its 7th trading day (11-30);
-  Bloomberg reports on track, IBD projects ANT and GM in, CoreWeave and Nebius
-  out.
-- **~Feb 2027 (after FY26 earnings)** — 9.5% tranches at 13/27/41/55/69 days.
-- **~2027-05-17** — 180-day tier (non-founder directors, officers, employees).
+- **2026-11-30 — MSCI Global Standard (large-cap) inclusion. DONE.**
+- **2026-12-11 close** — Russell 1000 + Russell 3000, effective Dec 14.
+- **2026-12-15** — unlock: ~**303M shares**, ~**$34B** at the Dec 2 close.
+- **2026-12-21** — FTSE All-World, and **Nasdaq-100 entry CONFIRMED** by Nasdaq
+  after the Dec 3 close (it was unannounced as of 11-30).
+- **2027-01-05** — ~303M shares · **2027-01-19** — ~353M · **2027-02-02** — ~353M.
+- **2027-05-17** — founders may transfer up to **29%** of remaining holdings
+  (earlier of Q1 2027 results or day 180); 180-day tier for non-founder
+  directors, officers and employees.
 - **~2027-06-01** — up to ~719M shares may be hedged (day 195).
 - **~2027-11-18** — 365-day tier (co-founders, >0.5% holders).
 - The **$26B Class N private placement is not locked at all.**
 
-**Index demand vs the Dec 15 unlock is roughly BALANCED, not 5:1 against.**
-Intropic estimates passive funds could buy ~**333M shares** by year-end against
-~**303M** unlocking. The earlier "5x" figure compared the unlock only to the
-$4.6B Nasdaq-100 estimate and was misleading.
+Index demand and the Dec 15 unlock roughly **cancel**, not 5:1 against — Intropic
+estimated ~333M shares of passive buying by year-end against ~303M unlocking.
+
+**Insider activity (Form 4s):** **CFO Krishna Rao sold 830,000 shares on
+2026-11-27 at ~$90–92** — the first post-IPO open-market insider sale. Each of
+the seven co-founders sold 3,378,378 shares at $83 into the offering (~$1.96B
+combined); Dario Amodei retains ~202.8M shares directly plus 35.9M via trusts.
+Director **Christopher Liddell bought** 60,240 shares at $83 (~$5M).
+
+**Price history:** IPO $83 · opened $111.50 on 11-19 · first close $97.17 · low
+$83.15 on 11-20 · **record close $126.00 on 12-04**. The old "$115.10 all-time
+high" reference is stale — do not use it.
 
 **Governance (prospectus):** the seven co-founders hold **50.1% of voting power**
 via a single **Class F share with no economic rights**, and the Long-Term Benefit
 Trust elects and removes most of the board. **Class A holders — this account —
 have essentially no vote.**
 
-**Dependency worth knowing:** Anthropic pays **SpaceX >$3B/month** for compute;
-commitments ~**$901B through 2045**, half before end-2030. Valuation at
-2026-11-30: TTM revenue $35.3B, market cap ~$1.08T, **P/S 30.6** (~5x the
-Nasdaq-100's 5.7). A live competitive risk is the push for **open-weight models**
-against a closed-model business with 11,900 enterprise customers ≥$100k/yr.
+**Dependency and valuation:** Anthropic pays **SpaceX >$3B/month** for compute;
+contracted commitments ~**$900.9B**, with ~**$70.7B due by end-September 2027**.
+Q3 sequential revenue growth **44%** (Seaport) against 144% in Q2. A live
+competitive risk is the push for **open-weight models**; a live company-specific
+one is that **the CEO publicly campaigns to slow the industry**. **Anthropic has
+not yet announced a date for its first quarterly earnings as a public company** —
+that is the next real thesis test.
 
-Underwriters fully exercised the overallotment, so the syndicate short that
-normally funds price support is closed — **$83 is not "support" just because it
-is the IPO price.** Nothing in `strategy/`
-describes a single newly-public stock — the expectancy and break-even figures in
-`RATCHET.md` §7 assume debit verticals and **must not be cited for this
-position.** For a stated long hold the relevant base rate is Carson Group's 36
-major IPOs since 2004: 91.7% closed higher on day one, and the **average maximum
-drawdown over the following twelve months was 55.4%**.
-
-**The account holds the stock of the company that makes this model.** Say so
-whenever reporting on it, and keep to sourced figures.
+**Repo note:** a fresh container checks out `claude/robinhood-ai-strategy-1rjntq`
+at `15d92d4` (the 2026-11-02 state), whose CLAUDE.md still describes RATCHET with
+Core in SPY. **All current work is on `claude/ratchet-journal`.** Verify the
+branch before trusting the file; this has now happened twice.
 
 **What still applies, and why it was expensive to learn:**
 

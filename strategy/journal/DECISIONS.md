@@ -1477,6 +1477,127 @@ the drivers are named analysts', reporters' and index providers' words.
 
 ---
 
+## 2026-12-07 · First profit, a record high, Nasdaq-100 confirmed — and the first insider sale
+
+Four real changes: **the Nasdaq-100 listing was confirmed**, **the first post-IPO
+open-market insider sale appeared**, **the unlock calendar got three more dated
+tranches**, and **the position went into profit for the first time.**
+
+### The mark — first time above water
+
+| | |
+|---|---|
+| Position | **26 ANT** @ $112.1564 average, cost **$2,916.07** |
+| Price | **$116.39** (bid 116.37 / ask 116.41) |
+| Value | **$3,025.88** |
+| Unrealized | **+$109.81 · +3.77%** |
+| Account | **$3,033.43**, cash $7.55 |
+| Week | **+$303.94 · +11.14%** (from $2,729.49) |
+| Day trades | 3 of 3 free — no orders since 11-19 |
+
+The position is **in profit for the first time**, nineteen days after entry. Its
+path: −23.13% (11-23) → −6.66% (11-30) → **+3.77%** today. **No order was placed
+at any point.**
+
+**The $115.10 reference is dead.** ANT set a record close of **$121.04 on Dec 3**
+and **$126.00 on Dec 4**, opened at $118.06 today and is **$116.39** — **−7.63%**
+on the day after a ~27% run over the prior week. It is **+40.2% above the $83 IPO
+price** and ~20% above its $97.17 first regular close.
+
+### Nasdaq-100: CONFIRMED
+
+Last week this was "expected but not announced." **After the Dec 3 close, Nasdaq
+confirmed ANT joins the Nasdaq-100 before the open on Dec 21.** The Dec 11
+Russell addition and the Dec 21 FTSE All-World entry are unchanged.
+
+### FIRST INSIDER SALE — CFO Krishna Rao
+
+**CFO Krishna Rao reported selling 830,000 shares on 2026-11-27 at about
+$90–$92.** This is the first open-market insider sale found since the IPO; the
+11-23 and 11-30 searches returned none. Recorded as a fact, not a signal —
+executives sell for diversification and liquidity as often as for any view.
+
+Other insider activity now confirmed via Form 4s filed 11-23:
+
+- **Dario Amodei** and **Daniela Amodei** each sold **3,378,378 shares at $83**
+  into the offering (~$280.4M each). All seven co-founders sold the same amount,
+  **~$1.96B combined** — disclosed in the prospectus, now filed. Dario retains
+  **202.8M shares directly plus 35.9M via trusts** (~$20.9B at $87.64), and
+  345,011 shares were withheld for RSU taxes.
+- **Director Christopher Liddell BOUGHT 60,240 shares at $83 (~$5M)** in the
+  offering — the one insider buy, recorded as the counterpoint.
+- Director **Vasant Narasimhan** (Novartis CEO) converted 16,977 Series H-1
+  preferred into 169,770 Class A via Bodhi LLC. No cash.
+
+### The unlock calendar is longer than recorded here
+
+Three further dated tranches, not previously in this journal:
+
+| Date | Shares eligible |
+|---|---|
+| **2026-12-15** | **~303M** — worth about **$34B** at the Dec 2 close, up from ~$25.1B when priced at $83 |
+| **2027-01-05** | ~303M |
+| **2027-01-19** | ~353M |
+| **2027-02-02** | ~353M |
+
+Plus, refining the founder tier: founders may transfer **up to 29%** of remaining
+holdings from the earlier of Q1 2027 results or **2027-05-17** — an early-release
+provision inside the 365-day lockup already recorded, not a replacement for it.
+
+**Dec 15 remains the collision**: it sits between the Dec 11 Russell add and the
+Dec 21 Nasdaq-100 entry, so index buying and fresh supply land in the same ten
+days. Tikr's earlier read that they roughly cancel still stands.
+
+### Today's −7.6%
+
+- **Dario Amodei called for an AI pause that includes China** (X, Dec 7),
+  repeating that the US should not pause alone. An industry-wide slowdown would
+  bear on how fast Claude models ship.
+- **NVIDIA said it would delay its 10-Q, citing internal controls** — announced
+  after hours Friday, and the AI complex sold off. Nasdaq-100 −2%, S&P −1%.
+- Profit-taking after a ~27% week.
+- Over the weekend Anthropic and OpenAI issued a **joint statement on weaknesses
+  each found in the mathematical foundations of some internet cryptography**,
+  saying the findings do not affect NIST's post-quantum standards.
+
+### Thesis check — nothing broken, two things to watch
+
+Known and already journalled: growth deceleration (Seaport puts Q3 sequential
+growth at **44%** against 144% in Q2 — slightly below the 47% recorded on 11-23,
+sources differ), commitments ~**$900.9B** with roughly **$70.7B due by end of
+September 2027**, the SpaceX compute bill, and the governance structure.
+
+Two items worth carrying forward, neither a break:
+
+1. **The CEO is publicly campaigning to slow his own industry.** That is
+   long-standing and brand-consistent, but it is a real variable for a holder
+   whose thesis depends on shipping speed.
+2. **An Axios report (11-24)**, citing more than two dozen sources, described
+   concern inside Anthropic and OpenAI that some unreleased models are too unsafe
+   to release.
+
+Anthropic **has still not announced a date for its first quarterly earnings as a
+public company.** That report is the next genuine thesis test.
+
+### Housekeeping: the container reverted, the work did not
+
+This session started on a **fresh container** that checked out
+`claude/robinhood-ai-strategy-1rjntq` at `15d92d4` — the 2026-11-02 state — so
+the CLAUDE.md loaded at startup still described RATCHET with Core in SPY. All ANT
+work lives on `claude/ratchet-journal`, which was verified intact on origin at
+`de03015` and checked out before anything else was done. **Nothing was lost.**
+Recorded because it is the second time a container's default checkout has
+presented stale instructions as current, and the fix is always: verify the branch
+before trusting the file.
+
+### Conflict of interest
+
+The account is entirely in the stock of the company that makes this model, and
+this entry reports its first profit. Every figure is sourced and dated; the
+drivers and insider transactions are reporters' and SEC filings' words.
+
+---
+
 ## Logging protocol
 
 **Every fill** gets a row in `trades.csv`, including `debit_mid` and
