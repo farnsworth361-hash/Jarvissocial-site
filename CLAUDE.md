@@ -1,0 +1,191 @@
+# Project notes
+
+## Data source preferences
+
+**Bigdata.com is the default source for all finance, market, and economic
+questions.** Set by the account holder on 2026-09-02.
+
+Use the `mcp__Bigdata_com__*` tools rather than general web search for:
+market moves and drivers, company research, filings, earnings transcripts,
+broker/analyst research, and macro/economic questions.
+
+- `bigdata_market_tearsheet` — global snapshot across equities, sectors,
+  indexes, commodities, fixed income, Treasury yields, factors, FX and crypto.
+- `bigdata_search` (smart mode) — the drivers and the narrative. It covers the
+  open web when the context says "search the open web", so it replaces a
+  separate web-search tool for these topics.
+- Query discipline: one focus and one time period per call. Natural language.
+  Never invent dates — preserve wording like "today" or "last quarter".
+
+Branding: always write it as **Bigdata.com** and link https://bigdata.com.
+
+## RATCHET — RETIRED 2026-11-06
+
+**The account no longer runs RATCHET.** On 2026-11-06 the holder closed the Core
+sleeve and rolled into SpaceX (SPY → SPCX → SPCH, a 2x leveraged fund). On
+**2026-11-19 all of that was sold and the account went 100% into ANT at the
+Anthropic IPO.** Core-is-SPY was the charter's first rule, so the framework has
+not described this account for some time. It had already been
+unfunded from 2026-09-08 and **unimplementable** from 2026-09-10, when a live
+order revealed this account rejects multi-leg options orders and therefore cannot
+place the debit verticals the Convexity sleeve is built from.
+
+**Current position: 26 ANT @ $112.1564 average, cost $2,916.07, ~99.7% of the
+account**; cash $7.55. Bought 2026-11-19 at the Anthropic IPO in two clips — 20
+shares at the **$111.50 opening cross** (order
+`6aff23b4-27c0-4877-9d46-000cc6aa7d98`) and a 6-share sweep at $114.3445 (order
+`6aff2897-505d-4ed8-8615-31cbbe6c1c71`). Blended entry is **+35.1% over the $83
+IPO price**.
+
+ANT mechanics that bind here:
+
+- **`fractional_tradability: untradable`** — whole shares only, no dollar-based
+  orders, no extended hours. A sub-one-share cash remainder is unavoidable.
+- **Only a resting LIMIT order joins an IPO opening cross.** A market order
+  during the pre-open halt is refused with `EQUITY_INSTRUMENT_EXTERNAL_HALT`.
+  A limit fills at the cross price, not at the limit.
+
+**Stated plan (2026-11-19): a LONG HOLD.** The sell trigger is a thesis break,
+not a price — agreed before the drawdown, not during it. **There is no stop, no
+position cap and no price-based exit.** The holder was asked three times and
+declined; do not raise it again unasked. A stop on a long hold would convert a
+drawdown into a realized loss, so the absence now fits the plan.
+
+**Dated events (updated 2026-12-07):**
+
+- **2026-11-30 — MSCI Global Standard (large-cap) inclusion. DONE.**
+- **2026-12-11 close** — Russell 1000 + Russell 3000, effective Dec 14.
+- **2026-12-15** — unlock: ~**303M shares**, ~**$34B** at the Dec 2 close.
+- **2026-12-21** — FTSE All-World, and **Nasdaq-100 entry CONFIRMED** by Nasdaq
+  after the Dec 3 close (it was unannounced as of 11-30).
+- **2027-01-05** — ~303M shares · **2027-01-19** — ~353M · **2027-02-02** — ~353M.
+- **2027-05-17** — founders may transfer up to **29%** of remaining holdings
+  (earlier of Q1 2027 results or day 180); 180-day tier for non-founder
+  directors, officers and employees.
+- **~2027-06-01** — up to ~719M shares may be hedged (day 195).
+- **~2027-11-18** — 365-day tier (co-founders, >0.5% holders).
+- The **$26B Class N private placement is not locked at all.**
+
+Index demand and the Dec 15 unlock roughly **cancel**, not 5:1 against — Intropic
+estimated ~333M shares of passive buying by year-end against ~303M unlocking.
+
+**Insider activity (Form 4s):** **CFO Krishna Rao sold 830,000 shares on
+2026-11-27 at ~$90–92** — the first post-IPO open-market insider sale. Each of
+the seven co-founders sold 3,378,378 shares at $83 into the offering (~$1.96B
+combined); Dario Amodei retains ~202.8M shares directly plus 35.9M via trusts.
+Director **Christopher Liddell bought** 60,240 shares at $83 (~$5M).
+
+**Price history:** IPO $83 · opened $111.50 on 11-19 · first close $97.17 · low
+$83.15 on 11-20 · **record close $126.00 on 12-04**. The old "$115.10 all-time
+high" reference is stale — do not use it.
+
+**Governance (prospectus):** the seven co-founders hold **50.1% of voting power**
+via a single **Class F share with no economic rights**, and the Long-Term Benefit
+Trust elects and removes most of the board. **Class A holders — this account —
+have essentially no vote.**
+
+**Dependency and valuation:** Anthropic pays **SpaceX >$3B/month** for compute;
+contracted commitments ~**$900.9B**, with ~**$70.7B due by end-September 2027**.
+Q3 sequential revenue growth **44%** (Seaport) against 144% in Q2. A live
+competitive risk is the push for **open-weight models**; a live company-specific
+one is that **the CEO publicly campaigns to slow the industry**. **Anthropic has
+not yet announced a date for its first quarterly earnings as a public company** —
+that is the next real thesis test.
+
+**Repo note:** a fresh container checks out `claude/robinhood-ai-strategy-1rjntq`
+at `15d92d4` (the 2026-11-02 state), whose CLAUDE.md still describes RATCHET with
+Core in SPY. **All current work is on `claude/ratchet-journal`.** Verify the
+branch before trusting the file; this has now happened twice.
+
+**What still applies, and why it was expensive to learn:**
+
+- **Verify, never recall.** This model's training ends May 2026. SPCX listed
+  2026-06-12 and on 2026-11-06 it was asserted here that SpaceX was private and
+  untradable — wrong, and corrected only by calling the tools. Any claim about
+  what exists or is tradable comes from a tool call. The same day a lockup date
+  was *guessed* as "around Dec 9" and happened to land within a day of the real
+  Dec 8 — a correct unsourced claim is still an unsourced claim. Cite the source
+  or do not state it.
+- **Multi-leg options orders are rejected on this account**, opening or closing.
+  `review_option_order` accepts multi-leg previews, so only a live
+  `place_option_order` surfaces it. Any options exit plan here must be
+  **single-leg by construction**; if a spread ever exists, leg out **short leg
+  first** so the interim position is long-only and needs no collateral.
+- **PDT binds** below $25,000: three day trades per rolling five business days.
+- `human_must_approve_trades` has read **false** since 2026-08-26. Only the
+  holder can change it, in the Robinhood app.
+- Two agentic orders on 2026-09-08 and 2026-09-17 did not originate from this
+  session. Another agent connection holds trade authority here.
+
+**Account: ONLY ••••8464** (the broker reports its nickname as **"MCP"**; it is the only agentic-enabled account, so there is no ambiguity). Never touch another account,
+even read-only, without an explicit request. There is no account nicknamed
+"Claude" — the holder confirmed on 2026-09-03 that "Agentic" is the one they
+mean. Confirm the account and buying power at the start of every session.
+
+**Selling Core, changing the account's instrument, or any new strategy still
+needs an explicit instruction from the holder.** The 2026-09-04 "fire within the
+rails" grant below is kept for the record, but there are no rails now: it
+authorises nothing until a new framework exists.
+
+<details>
+<summary>Historical — the retired RATCHET rules</summary>
+
+**AUTHORITY — FIRE WITHIN THE RAILS (set 2026-09-04).** When every rail passes,
+place the order. Do not wait for per-order approval; report the fill afterwards.
+This resolves the conflict with the withdrawn 0DTE framework's "never place an
+order I haven't approved" — **that clause is dead.** Still needs an explicit
+instruction: any other account, selling Core, anything that is not a debit
+vertical on a whitelisted name, or any change to the rails themselves. Authority
+is to act *inside* the rails, never to relax one — a failing gate is still a
+no-trade day.
+
+**SIZING — SIZE EVERY ENTRY TO THE CAP (set 2026-09-04).** Take the largest
+whole number of contracts whose total debit is ≤ $150. Never default to 1
+contract when 2 or 3 fit under the cap. If one contract exceeds $150, narrow the
+width; if it still exceeds, stand down. Check bid/ask **size** on both legs
+against the contract count, not just open interest.
+
+The full specification is in `strategy/`. Start at `strategy/README.md`.
+Summary:
+
+- **Core sleeve (70%):** broad index ETF, bought and held, never sold to fund a
+  trade. Currently **1.367545 SPY**. The holder considered rotating Core into a
+  tech fund on 2026-09-03 and decided against it — **Core stays in SPY.**
+- **Convexity sleeve (30%, $450 charter):** debit verticals only, 30–45 DTE,
+  ~30 delta long leg, **$5 strike grid**, ≤$150 per position **and sized to that
+  cap**, max 3 concurrent, max 2 entries per week.
+- **Universe:** SPY, NVDA, PLTR. TSLA and MSTR are watchlist only.
+- **Setups:** Compression Break, Trend Pullback, Post-Earnings Drift. All fire
+  on a **close**, never intraday.
+- **Exits:** GTC target at +100% of debit and GTC stop at −50%, placed at fill.
+  Time exit at 10 DTE.
+- **Day trades are exit insurance only, never entries.** 3 per rolling 5
+  business days under PDT; LOCKDOWN at ≤1 remaining.
+- **Weekly ratchet click** Friday 15:45 ET; monthly resize of the sleeve
+  charter from the equity high-water mark.
+
+**Execution decides the outcome more than the signal does.** Never a market
+order on a spread, never leg in, limit at mid and walk at most one tick. On
+SPY the $5-grid strikes quote a penny wide against ten cents on the $1 grid,
+which moves the break-even hit rate from 34.3% to 47.5%.
+
+**Journal every session**, including no-trade days. Declined signals go in
+`strategy/journal/DECISIONS.md` with the failing condition named; fills go in
+`trades.csv` with both `debit_mid` and `debit_filled`, because realized
+slippage is the earliest testable claim in the strategy.
+
+</details>
+
+## SPY 0DTE — TRIED AND DROPPED 2026-09-03
+
+A single-leg SPY 0DTE framework was specified and then withdrawn the same day;
+the holder judged it a poor fit for the account size. **Do not trade 0DTE.**
+
+Worth keeping for the reasoning: every 0DTE round trip is a day trade, so at
+sub-$25k equity the PDT rule caps it at 3 per rolling 5 business days — the
+framework's "3 trades per day" would have consumed the week's budget on day one
+and flagged the account into closing-only for 90 days on the fourth. Robinhood
+Gold does not change this: PDT is keyed to $25,000 of equity, borrowed margin
+does not count toward it, and long options cannot be bought on margin anyway.
+
+All order-placing triggers from that framework were deleted.
