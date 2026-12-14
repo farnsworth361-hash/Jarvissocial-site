@@ -30,11 +30,28 @@ unfunded from 2026-09-08 and **unimplementable** from 2026-09-10, when a live
 order revealed this account rejects multi-leg options orders and therefore cannot
 place the debit verticals the Convexity sleeve is built from.
 
-**Current position: 26 ANT @ $112.1564 average, cost $2,916.07, ~99.7% of the
-account**; cash $7.55. Bought 2026-11-19 at the Anthropic IPO in two clips — 20
-shares at the **$111.50 opening cross** (order
+**CURRENT POSITION: NONE. THE ACCOUNT READS $0.00 IN EVERY FIELD (verified
+2026-12-14).** No equity positions, no option positions, no cash, no buying
+power, no pending deposits, no open orders.
+
+**The ANT position was sold on 2026-12-10 by an agentic order this session did
+not place.** Order `6b19c3da-b837-4c7f-a6e4-3b2951d7b026`: sell 26 ANT, market,
+GFD/regular-hours, `placed_agent: agentic`, `agent_initiated: true`, created
+2026-12-09T21:10:50Z (4:10 PM ET, after the close) and filled 2026-12-10T14:30:01Z
+at the opening print, **$120.55**, $0.07 fees. Realized **+$218.23 (+7.48%)** on a
+21-day hold from the $112.1564 entry.
+
+**The $3,141.78 of proceeds is also gone from the account.** Where it went cannot
+be established from this session: there is no Robinhood bank account
+(`get_banking_transactions` → `no_bank_account`), so an ACH out to an external
+bank leaves no trace in any available tool. A withdrawal, an internal transfer to
+one of the three non-agentic accounts, or a broker reporting failure are all
+consistent with what is visible. **Ask the holder; do not assert a cause.**
+
+The entry, for the record: bought 2026-11-19 at the Anthropic IPO in two clips —
+20 shares at the **$111.50 opening cross** (order
 `6aff23b4-27c0-4877-9d46-000cc6aa7d98`) and a 6-share sweep at $114.3445 (order
-`6aff2897-505d-4ed8-8615-31cbbe6c1c71`). Blended entry is **+35.1% over the $83
+`6aff2897-505d-4ed8-8615-31cbbe6c1c71`), blended $112.1564, **+35.1% over the $83
 IPO price**.
 
 ANT mechanics that bind here:
@@ -45,13 +62,20 @@ ANT mechanics that bind here:
   during the pre-open halt is refused with `EQUITY_INSTRUMENT_EXTERNAL_HALT`.
   A limit fills at the cross price, not at the limit.
 
-**Stated plan (2026-11-19): a LONG HOLD.** The sell trigger is a thesis break,
-not a price — agreed before the drawdown, not during it. **There is no stop, no
-position cap and no price-based exit.** The holder was asked three times and
-declined; do not raise it again unasked. A stop on a long hold would convert a
-drawdown into a realized loss, so the absence now fits the plan.
+**The stated plan was a LONG HOLD (holder, 2026-11-19)** — sell trigger a thesis
+break, not a price; no stop, no cap, no price-based exit, declined three times.
+**That plan was ended on 2026-12-10 by the sell above, and no thesis break is on
+record for 12-08 or 12-09.** Either the holder changed their mind and acted
+through the app or another connection, or an agent closed a declared long hold on
+its own reasoning. **This session cannot tell those apart. Do not guess which.**
 
-**Dated events (updated 2026-12-07):**
+**Nothing is authorised.** There is no position, no cash and no current plan.
+Buying, selling or starting any strategy each need a fresh explicit instruction.
+The weekly position check is **not armed** — there is nothing to check until the
+holder says what happened.
+
+**Dated events (updated 2026-12-07; kept for reference only — the account no
+longer holds ANT):**
 
 - **2026-11-30 — MSCI Global Standard (large-cap) inclusion. DONE.**
 - **2026-12-11 close** — Russell 1000 + Russell 3000, effective Dec 14.

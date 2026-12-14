@@ -1598,6 +1598,120 @@ drivers and insider transactions are reporters' and SEC filings' words.
 
 ---
 
+## 2026-12-14 · THE POSITION IS GONE. Sold 2026-12-10 by an agent that is not this session, and the cash has left the account.
+
+**Disclosure, as always: this journal tracks an account that held the stock of the
+company that makes this model. As of 2026-12-10 it holds nothing.**
+
+The Monday 15:45 ET check ran as scheduled. It did not find a position to check.
+
+### What the broker reports
+
+| Field | 2026-12-07 | 2026-12-14 |
+| --- | --- | --- |
+| ANT shares | 26 | **0** |
+| Cash | $7.55 | **$0.00** |
+| Account value | $3,033.43 | **$0.00** |
+| Buying power | $7.55 | **$0.00** |
+| Open orders | none | none |
+
+`get_equity_positions` returns an empty list. `get_option_positions(nonzero=true)`
+returns an empty list. `get_portfolio` returns **zero in every field** —
+`total_value`, `equity_value`, `cash`, `pending_deposits`, `buying_power`. The
+call was repeated to rule out a transient; it returned zeros both times.
+
+### The order
+
+```
+id            6b19c3da-b837-4c7f-a6e4-3b2951d7b026
+symbol        ANT          side  sell        type  market
+quantity      26           state filled      tif   gfd  (regular_hours)
+created_at    2026-12-09T21:10:50Z   = 4:10:50 PM ET, after Wednesday's close
+filled        2026-12-10T14:30:01Z   = 9:30:01 AM ET, Thursday's opening print
+average_price $120.550000            fees  $0.07
+placed_agent  agentic      agent_initiated  true
+```
+
+**This session did not place it.** The 2026-12-07 check verified there were no
+orders of any kind after 2026-11-19; this order was created two days later. The
+CLAUDE.md note standing since 2026-09-17 — *"another agent connection holds
+trade authority here"* — is the only available explanation, and it is now
+responsible for closing the entire account, not just adding to it.
+
+Mechanically it is the 2026-11-19 entry run in reverse: a market order placed
+while the market was shut cannot execute, so it rested as good-for-day /
+regular-hours and swept the next opening cross. Dec 10 opened at $120.18 and the
+fill came in at $120.55, one second after the bell.
+
+### The money
+
+Proceeds were 26 × $120.55 = **$3,134.30**, less $0.07 in fees = **$3,134.23**,
+which on top of the $7.55 that was already there makes **$3,141.78**. None of it
+is in the account.
+
+**Where it went cannot be established from this session.** `get_banking_transactions`
+returns `status: no_bank_account` — there is no Robinhood spending account — so
+an ACH withdrawal to an external bank would leave no trace in any tool available
+here. The possibilities are a withdrawal, an internal transfer to one of the
+three non-agentic accounts (••••4083 individual, ••••8414 traditional IRA,
+••••8087 joint), or a reporting failure at the broker. The first is the most
+likely and the last cannot be excluded. **Only the holder can say.**
+
+### What the trade actually earned
+
+| | |
+| --- | --- |
+| Entry (2026-11-19, two clips) | $112.1564 avg · $2,916.07 cost |
+| Exit (2026-12-10, one clip) | $120.55 · $3,134.23 net |
+| **Realized** | **+$218.23 · +7.48%** |
+| Hold | 21 calendar days, 14 sessions |
+
+Account-level realized P&L for the trailing month reads **+$617.98 (+11.37%)** —
+the $399.75 SPCH rotation gain on 11-19 plus this $218.23. That is the first
+period in this journal's history where the realized total is positive and large.
+
+### The counterfactual, stated without comment
+
+ANT closed $116.20 the day of the sale, $121.64 on Friday, and trades at
+**$124.675** as of 3:45 PM ET today. 26 shares would be worth $3,241.55 against
+the $3,134.23 that was realized — **$107.32, or 3.4%, forgone so far.** The sale
+also exited before all three remaining index events: the Russell 1000/3000
+addition took effect today, the Nasdaq-100 and FTSE All-World entries are Dec 21,
+and the ~303M-share unlock is tomorrow. Whether that was early or lucky is
+unknowable today and will not be settled by a week of price action.
+
+### The plan that was in force
+
+On 2026-11-19 the holder said: *"I want to stay in this long."* The sell trigger
+agreed was a **thesis break, not a price**; there was no stop, no position cap
+and no price-based exit, and the holder declined a stop three times. **Nothing in
+the record between 12-07 and 12-09 constitutes a thesis break.** ANT was at a
+record close on 12-04 and $118.47 on 12-09. So the exit came from outside the
+stated plan: either the holder changed their mind and acted through the app or
+another connection, or an agent closed a long hold on its own reasoning. Those
+two have very different implications and **this session cannot tell them apart.**
+
+### What this run did not do
+
+Nothing was bought, sold, moved or cancelled. Nothing is authorised. The weekly
+15:45 ET position check has **not been re-armed** — there is no position to check
+and no cash to deploy, and re-arming it would produce a weekly report of zeros
+that looks like coverage. It is restored the moment the holder says what happened
+and what they want next.
+
+### The standing lesson, sharpened
+
+The 2026-10-12 entry found the control that would have caught the unexplained
+trades: `human_must_approve_trades`. It has read **false** since 2026-08-26, and
+it read false again today. While it is false, any connection with agentic
+authority on ••••8464 can place any order without the holder seeing it first.
+That was an annoyance when it added $6 of dividend-funded exposure; it has now
+liquidated 99.7% of the account in a single market order. **Only the holder can
+change that setting, in the Robinhood app.** This is the second time it is being
+written down and the first time it has cost the whole position.
+
+---
+
 ## Logging protocol
 
 **Every fill** gets a row in `trades.csv`, including `debit_mid` and
