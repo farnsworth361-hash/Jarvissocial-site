@@ -30,9 +30,16 @@ unfunded from 2026-09-08 and **unimplementable** from 2026-09-10, when a live
 order revealed this account rejects multi-leg options orders and therefore cannot
 place the debit verticals the Convexity sleeve is built from.
 
-**CURRENT POSITION: NONE. THE ACCOUNT READS $0.00 IN EVERY FIELD (verified
-2026-12-14).** No equity positions, no option positions, no cash, no buying
-power, no pending deposits, no open orders.
+**CURRENT POSITION: NONE (verified 2026-12-25).** No equity or option positions,
+no open orders. **Cash $1,000.00 · buying power $1,000.00 · pending deposits
+$8,000.00.** The $8,000 is NOT spendable — the broker reports $1,000 as the
+authoritative buying power, and no tool here reports the deposit's settlement
+date. The account read $0.00 in every field on 2026-12-14; the money arrived
+between then and 12-25.
+
+**Holder instruction 2026-12-25: "I want to go $8000 long on Antropic" [sic].**
+Not executable in full until the deposit clears, and 12-25 is a market holiday.
+Sizing and timing were put back to the holder; see the 12-25 journal entry.
 
 **The ANT position was sold on 2026-12-10 by an agentic order this session did
 not place.** Order `6b19c3da-b837-4c7f-a6e4-3b2951d7b026`: sell 26 ANT, market,
@@ -56,8 +63,14 @@ IPO price**.
 
 ANT mechanics that bind here:
 
-- **`fractional_tradability: untradable`** — whole shares only, no dollar-based
-  orders, no extended hours. A sub-one-share cash remainder is unavoidable.
+- **`fractional_tradability` FLIPPED to `tradable` (verified 2026-12-25).** It
+  read `untradable` from the IPO through at least 12-14 — that is why the 11-19
+  entry was whole-share and left a $7.55 remainder, wrongly called "structural."
+  `all_day_tradability` and `twenty_four_seven_tradability` now read `tradable`
+  too. **But fractional and dollar-based orders still place only in
+  `regular_hours`.** This fact went stale in five weeks: **call
+  `get_equity_tradability` before every ANT order; do not trust this file for
+  it.**
 - **Only a resting LIMIT order joins an IPO opening cross.** A market order
   during the pre-open halt is refused with `EQUITY_INSTRUMENT_EXTERNAL_HALT`.
   A limit fills at the cross price, not at the limit.
@@ -69,10 +82,11 @@ record for 12-08 or 12-09.** Either the holder changed their mind and acted
 through the app or another connection, or an agent closed a declared long hold on
 its own reasoning. **This session cannot tell those apart. Do not guess which.**
 
-**Nothing is authorised.** There is no position, no cash and no current plan.
-Buying, selling or starting any strategy each need a fresh explicit instruction.
-The weekly position check is **not armed** — there is nothing to check until the
-holder says what happened.
+**Authorisation as of 2026-12-25:** the holder has instructed a long ANT entry of
+$8,000. Nothing else is authorised — selling, any other instrument, or any
+strategy still needs a fresh explicit instruction. **There is no stop, no cap and
+no exit framework on this name**; the 11-19 long-hold declaration died with the
+12-10 sale. The weekly position check is **not armed.**
 
 **Dated events (updated 2026-12-07; kept for reference only — the account no
 longer holds ANT):**
@@ -100,8 +114,12 @@ combined); Dario Amodei retains ~202.8M shares directly plus 35.9M via trusts.
 Director **Christopher Liddell bought** 60,240 shares at $83 (~$5M).
 
 **Price history:** IPO $83 · opened $111.50 on 11-19 · first close $97.17 · low
-$83.15 on 11-20 · **record close $126.00 on 12-04**. The old "$115.10 all-time
-high" reference is stale — do not use it.
+$83.15 on 11-20 · $126.00 close on 12-04 · sold at $120.55 on 12-10 · $123.21 on
+12-14 · **+12.8% on 12-18 to $155.07 on 566M shares** · **record close $157.05
+and record intraday $161.87 on 12-24** (half session). Last print $157.861
+extended, 12-24 16:59 ET. Both the 12-15 unlock and the 12-21 index entries
+passed and the stock rose through them. Any earlier "all-time high" figure in
+this file's history is stale — re-quote from a live call.
 
 **Governance (prospectus):** the seven co-founders hold **50.1% of voting power**
 via a single **Class F share with no economic rights**, and the Long-Term Benefit

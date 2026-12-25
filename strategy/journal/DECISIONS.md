@@ -1712,6 +1712,105 @@ written down and the first time it has cost the whole position.
 
 ---
 
+## 2026-12-25 · $8,000 deposit lands, the holder wants it all in ANT — but only $1,000 is spendable, and ANT has run 31% past the exit
+
+**Disclosure: the holder has instructed a re-entry into the stock of the company
+that makes this model. Every figure below is from a tool call, dated.**
+
+Three real changes and one instruction.
+
+### 1. The money came back, eleven days after it left
+
+| Field | 2026-12-14 | 2026-12-25 |
+| --- | --- | --- |
+| Cash | $0.00 | **$1,000.00** |
+| **Pending deposits** | $0.00 | **$8,000.00** |
+| Buying power | $0.00 | **$1,000.00** |
+| Account value | $0.00 | $1,000.00 |
+| Positions | none | none |
+| Orders since 12-14 | — | none |
+
+**The $8,000 is a pending deposit, not buying power.** The broker reports
+$1,000.00 as the authoritative spendable figure and $8,000 as pending. That
+split — $1,000 usable against a larger pending deposit — is what an instant-deposit
+allowance looks like, but **no tool available here reports the settlement date**,
+so the date is not stated. The holder can see it in the app.
+
+This also partly answers the 12-14 question. Money left the account on or about
+12-10 and $9,000 is arriving on 12-25. Whether the $8,000 is the old proceeds
+coming back or new money is still unknown from here, and the $3,141.78 that left
+does not equal the $9,000 that arrived.
+
+### 2. ANT is no longer fractional-untradable — the constraint is gone
+
+`get_equity_tradability` now returns:
+
+```
+fractional_tradability               tradable      (was: untradable)
+all_day_tradability                  tradable
+twenty_four_seven_tradability        tradable
+extended_hours_fractional_tradability false
+```
+
+**This reverses a fact that has governed every ANT order in this account.** The
+11-19 IPO entry was sized in whole shares and left a $7.55 cash remainder
+*because* fractional was untradable; that remainder was called "structural." It
+is not structural any more. A dollar-based order can now put a sum in to the
+cent — but **fractional and dollar-based orders place only in `regular_hours`**,
+whatever the all-day flags say.
+
+This is the 2026-11-06 lesson repeating in the other direction. A tradability
+fact that was verified once and written down went stale in five weeks. **Re-read
+tradability before every order on this name; do not trust this file for it.**
+
+### 3. The price, which is the whole problem
+
+| Date | Close |
+| --- | --- |
+| 12-10 (the agent's exit) | $116.20 — **sold at $120.55 on the open** |
+| 12-14 (last check) | $123.21 |
+| 12-18 | $155.07 — **+12.8% in one session on 566M shares** |
+| 12-22 | $137.85 |
+| 12-24 (half session) | **$157.05 — record close; $161.87 intraday high** |
+| Last print | $157.14 regular (12-24 13:00 ET) · $157.861 extended (16:59 ET) |
+
+ANT is **+30.9% above the $120.55 the position was sold at** fifteen days ago,
+**+24.6% above the $126.00 record close** that stood on 12-07, and **+90% above
+the $83 IPO price.** The 12-15 unlock of ~303M shares and the 12-21 Nasdaq-100
+and FTSE All-World entries both passed, and the stock went up through both.
+
+### 4. The instruction, and what was said back
+
+The holder: *"I want to go $8000 long on Antropic."* [sic]
+
+Nothing was placed. **2026-12-25 is a market holiday** and nothing could have
+been. Two facts were put to the holder before anything is sized:
+
+- **$8,000 cannot be deployed today or at the next open.** Buying power is
+  $1,000. The remainder waits on the deposit clearing.
+- **This is a re-entry 31% above the exit, 15 days later, into a stock at a
+  record close after a 27% run in seven sessions.** The standing instruction in
+  this repo is to name chasing a move that already happened, so it is named.
+  The bear case as it actually stands: the two passive-demand events are spent,
+  while **every remaining dated event is supply** — ~303M shares on 2027-01-05,
+  ~353M on 01-19, ~353M on 02-02 — and **Anthropic still has no announced date
+  for its first quarterly earnings**, so the first real thesis test is both
+  unscheduled and ahead. Against that, the 12-18 session put 566M shares through
+  at a 12.8% gain, which is not the tape of a name running out of buyers.
+
+The holder's reply decides the sizing and the timing. The question put to them
+was a single fork: **deploy the $1,000 at the next open and top up on
+settlement, or wait and place the whole $8,000 in one order.** Averaging into a
+rising tape and waiting for a possibly higher entry are both real costs; which
+one is acceptable is the holder's call, not this session's.
+
+**No stop is proposed and none was asked for.** The 11-19 declaration is spent —
+that long hold was closed on 12-10 by something other than the plan — so there
+is no standing exit framework on this name at all. Whatever goes in next is
+going in without one unless the holder says otherwise.
+
+---
+
 ## Logging protocol
 
 **Every fill** gets a row in `trades.csv`, including `debit_mid` and
