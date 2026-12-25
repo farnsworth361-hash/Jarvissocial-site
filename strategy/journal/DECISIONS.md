@@ -1811,6 +1811,95 @@ going in without one unless the holder says otherwise.
 
 ---
 
+## 2026-12-25 (same session) · "All in on anthropic" — clip 1 placed, $1,000 dollar-based, queued to Monday's open
+
+**Disclosure: this account is going back into the stock of the company that makes
+this model. Every figure below is from a tool call, dated.**
+
+The holder was given the funding constraint and the bear case and answered:
+**"All in on anthropic."** That is the third time the same instruction has been
+given in two messages. It was executed, not re-asked.
+
+### What was placed
+
+```
+id             6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4
+ref_id sent    ant-allin-20261225-clip1-1000usd
+symbol ANT     side buy      type market
+dollar_amount  $1,000.00     time_in_force gfd    market_hours regular_hours
+state          queued
+quantity       6.333920  (computed by the server off a stale $157.88)
+created_at     2026-12-25T18:28:31Z  = 1:28 PM ET, Christmas Day
+placed_agent   agentic   agent_initiated true
+```
+
+Both previews — the dollar-based market order and a 6-share `all_day_hours`
+limit at $157.90 — came back with **`order_checks: {}`** and
+`customer_approval_required: false`. Required disclosure, verbatim:
+
+> Bid $157.86 × 100 P · Ask $157.90 × 100 P · Last $157.88 × 300. Updated 4:59 PM ET.
+
+### Why a dollar-based order and not whole shares
+
+**Because the fractional flip made it possible this morning and it leaves nothing
+behind.** Every time this holder has said "all in" they have also said *don't
+leave any money on the table*; the 11-19 entry could not honour that and left
+$7.55 idle because ANT was fractional-untradable. It is not any more. A
+dollar-based order deploys $1,000.00 to the cent.
+
+The cost of that choice, stated plainly: **a dollar-based order must be a market
+order** (`dollar_amount` requires `type=market`), so this fills at Monday's
+opening print, whatever it is. The 11-19 entry used a resting limit precisely to
+avoid an uncontrolled fill — but that was an IPO cross with a pre-open halt. An
+ordinary Monday open on a Nasdaq-100 constituent trading 100M+ shares a day is
+not that, and the alternative — a whole-share limit — would have left ~$53
+uninvested against the explicit instruction. **The tradeoff was chosen
+deliberately; if Monday gaps hard the slippage is on this reasoning, not on bad
+luck.**
+
+### What is not certain about it
+
+**A `gfd` order placed on a market holiday may not survive to Monday.** The
+precedent in this journal is an overnight queue (12-09 21:10Z → 12-10 open), not
+a queue across a weekend plus a holiday. The order reads `queued` now; whether it
+is still alive Monday is unverified. The 12-28 check is written to **re-place it
+immediately** if it was dropped, rather than report the gap and wait.
+
+### What is still outstanding
+
+**$8,000 of the $9,000 is not deployed.** `pending_deposits` reads $8,000 and
+buying power reads $1,000; no tool here gives the settlement date. A check is
+armed for **Monday 2026-12-28 at 9:35 AM ET** (`trig_016DE1hYbzbYQZu9vinX75xL`)
+to confirm the fill, deploy the $8,000 the moment it clears, and re-arm daily
+until it is in. The instruction is to leave none of it idle.
+
+### The entry price, against the exit
+
+| | |
+| --- | --- |
+| Agent's exit, 12-10 | $120.55 |
+| Last regular print, 12-24 | $157.14 (13:00 ET, half session) |
+| Last print of any kind | $157.861 (16:59 ET) |
+| **Re-entry premium over the exit** | **+30.9%** |
+| Over the $83 IPO price | +90% |
+
+**The bear case was given in full before the instruction was confirmed** and is
+recorded in the entry above: the two passive-demand events (12-15 unlock,
+12-21 Nasdaq-100 and FTSE) are spent and the stock rose through both, every
+remaining dated event is supply (~303M shares 2027-01-05, ~353M 01-19, ~353M
+02-02), and Anthropic has still announced no date for its first quarterly
+earnings. Against it: the 12-18 session traded 566M shares for a 12.8% gain.
+The holder read that and said all in. **Recorded without further comment — the
+job now is to report the number, not to keep arguing the trade.**
+
+**There is no stop, no position cap and no exit framework on this name.** The
+11-19 long-hold declaration died with the 12-10 sale and nothing has replaced it.
+The holder has not been asked for one and, per the standing note, will not be
+asked unprompted.
+
+---
+
+
 ## Logging protocol
 
 **Every fill** gets a row in `trades.csv`, including `debit_mid` and

@@ -37,9 +37,21 @@ authoritative buying power, and no tool here reports the deposit's settlement
 date. The account read $0.00 in every field on 2026-12-14; the money arrived
 between then and 12-25.
 
-**Holder instruction 2026-12-25: "I want to go $8000 long on Antropic" [sic].**
-Not executable in full until the deposit clears, and 12-25 is a market holiday.
-Sizing and timing were put back to the holder; see the 12-25 journal entry.
+**Holder instruction 2026-12-25: "I want to go $8000 long on Antropic" [sic], then
+"All in on anthropic" when told only $1,000 was spendable. EXECUTED in part.**
+
+**OPEN ORDER - clip 1 of the all-in:** `6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4`,
+BUY ANT, market, **dollar-based $1,000.00**, gfd, regular_hours, placed
+2026-12-25T18:28:31Z (Christmas Day, market shut), **state `queued`** for the
+2026-12-28 open; server computed 6.333920 shares off a stale $157.88. A `gfd`
+order placed on a holiday may not survive the weekend - **verify its state before
+assuming a fill, and re-place it if it was dropped.**
+
+**$8,000 still undeployed.** Check `trig_016DE1hYbzbYQZu9vinX75xL` fires Monday
+2026-12-28 09:35 ET to confirm the fill and deploy the $8,000 the moment it
+clears, re-arming daily until none is idle. A dollar-based order is the chosen
+instrument so nothing is left behind - but it must be a market order, so it
+fills at the open, whatever the open is. That tradeoff was taken deliberately.
 
 **The ANT position was sold on 2026-12-10 by an agentic order this session did
 not place.** Order `6b19c3da-b837-4c7f-a6e4-3b2951d7b026`: sell 26 ANT, market,
