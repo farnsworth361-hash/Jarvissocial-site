@@ -2102,6 +2102,58 @@ settled funds, which only the holder can see or hurry.**
 
 ---
 
+## 2026-12-28 (same session) · Deposit anomaly RESOLVED by the holder — $28,000 pending is now $5,000. The original $8,000 was cancelled with it.
+
+The holder confirmed the $28,000 was wrong: **"It was only supposed to be $5k."**
+They cancelled the unintended transfers in the Robinhood app. A fresh
+`get_portfolio` confirms it:
+
+| | 12-28 12:05 ET | after the holder's cancellations |
+| --- | --- | --- |
+| `pending_deposits` | $28,000.00 | **$5,000.00** |
+| `buying_power` | $0.00 | $0.00 |
+| `cash` | $0.00 | $0.00 |
+
+**Resolution path, worth recording because this session was useless for it:** this
+session could not cancel, reverse, itemize or even see the individual transfers.
+It could only read the aggregate `pending_deposits` figure and tell the holder
+where in the app to act. **The useful contribution was noticing the $8,000 ->
+$28,000 jump and surfacing it fast**, while pending ACH transfers were still
+cancellable. Had the check been weekly rather than conversational, $23,000 of
+unintended deposits would likely have settled first.
+
+### The $8,000 went with it
+
+**`pending_deposits` is $5,000, not $13,000.** The $8,000 that had been pending
+since 12-25 — the funding behind the holder's 12-25 "$8,000 long" and "all in"
+instructions — **is no longer in the queue.** It was cancelled along with the
+unintended transfers. This was flagged to the holder rather than assumed to be
+intentional: they said "it should just be $5k pending," which is consistent with
+cancelling everything and re-sending $5,000, but the effect is that **total
+inbound funding dropped from $13,000 to $5,000** and the 12-25 instruction's
+money is gone unless they re-initiate it.
+
+### Nothing is executable yet
+
+Buying power is **$0.00**. The $5,000 is pending, not settled. The all-in
+instruction still cannot be acted on, for the fourth consecutive check today.
+No order was placed and none is pending at the broker.
+
+### Standing facts unchanged
+
+- **This session cannot move money.** No deposit, withdrawal or transfer tool
+  exists on this connection; banking tools are read-only and
+  `get_bank_accounts` returns an empty list.
+- **`human_must_approve_trades` reads `false`**, rewritten today at 16:58:01Z.
+  Only the holder can change it. It was raised in the context of the deposit
+  anomaly as something worth turning on, given a $23,000 discrepancy the holder
+  could not account for. **Not pressed; their call.**
+- Position: **6.349706 ANT @ $157.4876, cost $1,000.00**, last $155.12,
+  value $986.17, **unrealized −$13.83 (−1.38%)**.
+
+---
+
+
 
 
 

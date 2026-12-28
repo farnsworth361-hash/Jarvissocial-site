@@ -50,10 +50,15 @@ Two facts this proved, both previously unverified here:
   open. The journal previously had only an overnight precedent.
 - **A dollar-based order deploys the exact sum**: $1,000.00 in, no remainder.
 
-**$28,000 pending and NONE of it spendable (verified 2026-12-28 12:05 ET).**
-`pending_deposits` jumped **$8,000 -> $28,000 inside ten minutes** with no action
-from this session — it has no means to move money. Buying power stayed $0.00
-throughout. The original $8,000 has been pending since 12-25 without clearing.
+**$5,000 pending, NONE of it spendable (verified 2026-12-28, after the holder's
+cancellations).** `pending_deposits` jumped $8,000 -> **$28,000** inside ten
+minutes with no action from this session, which has no means to move money. The
+holder confirmed it was wrong — **"It was only supposed to be $5k"** — and
+cancelled the unintended transfers in the app; the figure now reads **$5,000.00**.
+
+**The original $8,000 was cancelled with them.** Total inbound is $5,000, not
+$13,000: the money behind the 12-25 "$8,000 long / all in" instruction is gone
+unless the holder re-initiates it. Buying power has been **$0.00** throughout.
 
 **THIS SESSION CANNOT DEPOSIT, WITHDRAW OR TRANSFER.** The Robinhood server's only
 banking tools are `get_bank_accounts` and `get_banking_transactions`, both
