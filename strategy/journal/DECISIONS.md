@@ -2034,6 +2034,75 @@ unexecuted for want of funds, not for want of authorisation.**
 
 ---
 
+## 2026-12-28 (same session, 12:05 ET) · Pending deposits jump $8,000 -> $28,000 with no action from this session. Buying power still $0.00.
+
+The holder asked this session to **deposit $5,000 into the MCP account and go all
+in on ANT.** Neither half happened. The first is impossible here; the second is
+still blocked for the same reason as an hour ago.
+
+### This session cannot move money. There is no tool for it.
+
+A tool search over the Robinhood server returns, for banking, only
+`get_bank_accounts` and `get_banking_transactions` — **both read-only.** There is
+no deposit, withdrawal or transfer capability on this connection at all.
+`get_bank_accounts` returns an **empty list**: no Robinhood checking or savings
+exists on this account, so inbound funding must come from an external linked bank
+that none of these tools can see or act on. **Only the holder can deposit, in the
+Robinhood app.** Recorded so no later session wastes a turn looking for the tool.
+
+### The deposit balance moved on its own
+
+| | 2026-12-28 11:55 ET | 2026-12-28 12:05 ET |
+| --- | --- | --- |
+| `pending_deposits` | $8,000.00 | **$28,000.00** |
+| `buying_power` | $0.00 | $0.00 |
+| `cash` | $0.00 | $0.00 |
+
+**$20,000 of additional deposits appeared inside ten minutes and this session did
+not initiate them** — it has no means to. Either the holder initiated them in the
+app, or the other agent connection did. **Do not assert which.** The standing
+note applies: two agentic orders in September did not originate here, and the
+2026-12-10 liquidation did not either.
+
+**None of it is spendable.** The $8,000 has now been pending since 12-25 without
+clearing; adding $20,000 to the queue does not change that. Buying power remains
+$0.00, so **"all in" remains unexecutable** — the broker refused a $7,000
+dollar-based order on exactly this ground at 11:55 ET
+(`EQUITY_NOT_ENOUGH_BP_DOLLAR_BASED`).
+
+### The approval setting was written to today
+
+```
+human_must_approve_trades   false        (unchanged)
+updated_at                  2026-12-28T16:58:01Z     = 11:58 AM ET today
+```
+
+**It previously read `updated_at: 2026-08-26T15:53:02Z`.** The value is the same
+but the record was rewritten **three minutes after the broker refused this
+session's $7,000 order.** That is a fact, not a cause — this session did not and
+cannot change the setting, and nothing here establishes who did or whether it was
+toggled and reverted. **Worth watching: if it ever reads `true`, orders from this
+session will sit awaiting the holder's approval in the app rather than executing.**
+
+### State
+
+| | |
+| --- | --- |
+| Position | 6.349706 ANT @ $157.4876, cost $1,000.00 |
+| Last price | $155.11 (12-28 17:05:48Z = 12:05 ET) |
+| Market value | $985.35 |
+| Unrealized | **−$15.06 · −1.51%** |
+| Open orders | none |
+| Orders since 12-28 00:00Z | **none** — the opening fill predates the window |
+
+ANT is **−1.2% on the day** against the $157.05 close of 12-24.
+
+**Nothing was placed. Nothing is pending at the broker. The instruction waits on
+settled funds, which only the holder can see or hurry.**
+
+---
+
+
 
 
 

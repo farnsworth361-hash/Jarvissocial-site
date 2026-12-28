@@ -50,8 +50,23 @@ Two facts this proved, both previously unverified here:
   open. The journal previously had only an overnight precedent.
 - **A dollar-based order deploys the exact sum**: $1,000.00 in, no remainder.
 
-**$8,000 still undeployed and unreachable** — `pending_deposits` $8,000.00 with
-$0.00 buying power, unchanged across 12-25 to 12-28. A further holder instruction
+**$28,000 pending and NONE of it spendable (verified 2026-12-28 12:05 ET).**
+`pending_deposits` jumped **$8,000 -> $28,000 inside ten minutes** with no action
+from this session — it has no means to move money. Buying power stayed $0.00
+throughout. The original $8,000 has been pending since 12-25 without clearing.
+
+**THIS SESSION CANNOT DEPOSIT, WITHDRAW OR TRANSFER.** The Robinhood server's only
+banking tools are `get_bank_accounts` and `get_banking_transactions`, both
+read-only, and `get_bank_accounts` returns an **empty list** — there is no
+Robinhood checking or savings on this account. Funding comes from an external
+linked bank that no tool here can see or act on. **Only the holder can deposit, in
+the app.** Do not search for a transfer tool; there isn't one.
+
+**`human_must_approve_trades` `updated_at` moved from 2026-08-26 to
+2026-12-28T16:58:01Z** — rewritten three minutes after the broker refused this
+session's $7,000 order. **The value is still `false`.** This session cannot change
+it. If it ever reads `true`, orders from here will wait on the holder's approval
+in the app instead of executing. A further holder instruction
 on 2026-12-28 ("Put $7k long on ant") was **REFUSED BY THE BROKER**:
 `review_equity_order` returned `EQUITY_NOT_ENOUGH_BP_DOLLAR_BASED`, deposit
 required $7,000.00. Nothing was placed and no order is pending.
