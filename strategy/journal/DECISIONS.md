@@ -1899,6 +1899,87 @@ asked unprompted.
 
 ---
 
+## 2026-12-28 · Clip 1 FILLED at the open — 6.349706 ANT @ $157.4876. The $8,000 has not cleared.
+
+**Disclosure: this account is again holding the stock of the company that makes
+this model. Every figure below is from a tool call, dated.**
+
+### The fill
+
+```
+id              6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4
+state           filled
+quantity        6.349706    cumulative 6.349706
+average_price   $157.487600
+fees            $0.00
+dollar_amount   $1,000.00  -> deployed to the cent
+filled          2026-12-28T14:30:00.796Z  = 9:30:00.80 AM ET, the opening print
+executions      6.000000 @ 157.4876  +  0.349706 @ 157.4876
+```
+
+**Two things this settles that were flagged as unverified.**
+
+1. **A `gfd` order placed on a market holiday DOES survive to the next session.**
+   It was placed 12-25T18:28:31Z, sat through Christmas and the weekend, and
+   filled 2.8 days later at Monday's opening print. The journal's only prior
+   precedent was an overnight queue; the weekend-plus-holiday case is now
+   recorded. **The contingency to re-place it was not needed.**
+2. **A dollar-based order deploys the exact sum.** $1,000.00 in, $0.00 fees,
+   and the share count came out fractional to six places. The $7.55 remainder
+   that the 11-19 entry could not avoid would not happen now. The fractional
+   flip was worth using.
+
+The fill came in at **$157.4876 against the $157.88 the server used to size the
+order on Friday** — $0.39 a share better, which is noise, not skill. A market
+order at the open was the price of using a dollar-based order and it cost
+nothing this time. That is one sample.
+
+### Position
+
+| | |
+| --- | --- |
+| Shares | 6.349706 |
+| Average cost | $157.4876 |
+| Cost basis | $1,000.00 |
+| Last price | **$155.4699** (12-28 14:35:58Z = 9:35:58 ET) |
+| Market value | $987.19 |
+| **Unrealized** | **−$12.81 · −1.28%** |
+| Prior close (12-24) | $157.05 |
+
+ANT opened the week down: **−1.0% against Thursday's $157.05 close** as of 9:36 ET.
+
+### The $8,000 is still pending
+
+`get_portfolio` reads **cash $0.00, buying power $0.00, pending_deposits
+$8,000.00.** The deposit has not cleared, so **nothing further could be
+deployed** — there is no spendable dollar left in the account. The $1,000
+instant allowance was consumed by the fill.
+
+The check is re-armed for the next trading morning and will keep re-arming daily
+until the $8,000 is in. Nothing is being left idle by choice; it is simply not
+reachable yet.
+
+### Account integrity
+
+`get_equity_orders` from 12-25 forward returns **exactly one order** — the one
+this session placed. No order appeared that this session did not originate,
+which is worth stating because the previous position was liquidated by exactly
+such an order on 12-10. `human_must_approve_trades` was not re-read this run and
+is assumed still false; **it has read false since 2026-08-26 and only the holder
+can change it.**
+
+### Position of record
+
+The account is now **100% ANT** again, at **$157.4876 against the $120.55 an
+agent sold the last lot at on 12-10** — a re-entry **30.6% higher**, on the
+holder's explicit instruction, with the bear case given in full beforehand and
+recorded in the 12-25 entries. **There is still no stop, no position cap and no
+exit framework on this name.** Nothing about that has changed and the holder has
+not been asked again.
+
+---
+
+
 
 ## Logging protocol
 

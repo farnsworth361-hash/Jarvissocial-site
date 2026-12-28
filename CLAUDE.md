@@ -30,28 +30,30 @@ unfunded from 2026-09-08 and **unimplementable** from 2026-09-10, when a live
 order revealed this account rejects multi-leg options orders and therefore cannot
 place the debit verticals the Convexity sleeve is built from.
 
-**CURRENT POSITION: NONE (verified 2026-12-25).** No equity or option positions,
-no open orders. **Cash $1,000.00 · buying power $1,000.00 · pending deposits
-$8,000.00.** The $8,000 is NOT spendable — the broker reports $1,000 as the
-authoritative buying power, and no tool here reports the deposit's settlement
-date. The account read $0.00 in every field on 2026-12-14; the money arrived
-between then and 12-25.
+**CURRENT POSITION: 6.349706 ANT @ $157.4876 average, cost $1,000.00 (verified
+2026-12-28).** Cash $0.00 · buying power $0.00 · **pending deposits $8,000.00**.
+100% of the reachable account is in ANT. No option positions, no open orders.
 
 **Holder instruction 2026-12-25: "I want to go $8000 long on Antropic" [sic], then
-"All in on anthropic" when told only $1,000 was spendable. EXECUTED in part.**
+"All in on anthropic" when told only $1,000 was spendable.** Clip 1 is done; the
+other $8,000 is not yet reachable.
 
-**OPEN ORDER - clip 1 of the all-in:** `6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4`,
-BUY ANT, market, **dollar-based $1,000.00**, gfd, regular_hours, placed
-2026-12-25T18:28:31Z (Christmas Day, market shut), **state `queued`** for the
-2026-12-28 open; server computed 6.333920 shares off a stale $157.88. A `gfd`
-order placed on a holiday may not survive the weekend - **verify its state before
-assuming a fill, and re-place it if it was dropped.**
+**Clip 1 FILLED:** order `6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4`, BUY ANT, market,
+dollar-based $1,000.00, gfd/regular_hours. Placed 2026-12-25T18:28:31Z on
+Christmas Day with the market shut; **filled 2026-12-28T14:30:00.796Z at the
+opening print, $157.4876, $0.00 fees**, in two executions (6.000000 + 0.349706).
 
-**$8,000 still undeployed.** Check `trig_016DE1hYbzbYQZu9vinX75xL` fires Monday
-2026-12-28 09:35 ET to confirm the fill and deploy the $8,000 the moment it
-clears, re-arming daily until none is idle. A dollar-based order is the chosen
-instrument so nothing is left behind - but it must be a market order, so it
-fills at the open, whatever the open is. That tradeoff was taken deliberately.
+Two facts this proved, both previously unverified here:
+
+- **A `gfd` order placed on a market holiday DOES carry to the next session** —
+  it sat through Christmas and the weekend, 2.8 days, and filled at Monday's
+  open. The journal previously had only an overnight precedent.
+- **A dollar-based order deploys the exact sum**: $1,000.00 in, no remainder.
+
+**$8,000 still undeployed and unreachable** — it reads as `pending_deposits` with
+$0.00 buying power. The daily check re-arms each trading morning until it is in.
+When it clears: `get_equity_tradability` FIRST (the fractional flag is volatile),
+then a dollar-based market buy for the full buying power, new ref_id.
 
 **The ANT position was sold on 2026-12-10 by an agentic order this session did
 not place.** Order `6b19c3da-b837-4c7f-a6e4-3b2951d7b026`: sell 26 ANT, market,
