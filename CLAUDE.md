@@ -50,10 +50,19 @@ Two facts this proved, both previously unverified here:
   open. The journal previously had only an overnight precedent.
 - **A dollar-based order deploys the exact sum**: $1,000.00 in, no remainder.
 
-**$8,000 still undeployed and unreachable** — it reads as `pending_deposits` with
-$0.00 buying power. The daily check re-arms each trading morning until it is in.
-When it clears: `get_equity_tradability` FIRST (the fractional flag is volatile),
-then a dollar-based market buy for the full buying power, new ref_id.
+**$8,000 still undeployed and unreachable** — `pending_deposits` $8,000.00 with
+$0.00 buying power, unchanged across 12-25 to 12-28. A further holder instruction
+on 2026-12-28 ("Put $7k long on ant") was **REFUSED BY THE BROKER**:
+`review_equity_order` returned `EQUITY_NOT_ENOUGH_BP_DOLLAR_BASED`, deposit
+required $7,000.00. Nothing was placed and no order is pending.
+
+**NO DAILY CHECK IS ARMED.** Two attempts to schedule one were refused by the
+permission layer. Deployment waits on the holder. When buying power appears:
+`get_equity_tradability` FIRST (the fractional flag is volatile), then a
+dollar-based market buy for the full buying power, new ref_id.
+
+**Review before placing, always** — the broker's pre-trade check names an
+unfunded order exactly, before any live order call.
 
 **The ANT position was sold on 2026-12-10 by an agentic order this session did
 not place.** Order `6b19c3da-b837-4c7f-a6e4-3b2951d7b026`: sell 26 ANT, market,

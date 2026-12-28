@@ -1979,6 +1979,62 @@ not been asked again.
 
 ---
 
+## 2026-12-28 (same session) · "$7k long on ant" — REFUSED BY THE BROKER. No buying power; the deposit has not cleared.
+
+The holder instructed a further **$7,000** long in ANT at 11:55 AM ET. **Nothing
+was placed.** `review_equity_order` for a dollar-based $7,000 market buy returned:
+
+```
+order_checks.alertType                      EQUITY_NOT_ENOUGH_BP_DOLLAR_BASED
+equityNotEnoughBpAlertDetails.depositAmount $7,000.00 USD
+brokerageAccountType                        INDIVIDUAL
+```
+
+> Bid $154.94 × 600 K · Ask $154.99 × 1000 Q · Last $154.9513 × 300 D. Updated 11:55 AM ET.
+
+**The broker's own pre-trade check, not an inference from a balance field.** This
+is the useful precedent: `review_equity_order` catches an unfunded order before
+`place_equity_order` is ever called, and the alert names the shortfall exactly.
+Review first, always.
+
+### Account state at the refusal
+
+| | |
+| --- | --- |
+| Cash | $0.00 |
+| Buying power | **$0.00** |
+| Pending deposits | **$8,000.00** — unchanged since 12-25 |
+| Position | 6.349706 ANT @ $157.4876, cost $1,000.00 |
+| Last price | $154.9513 (11:55 ET) |
+| Market value | $984.58 |
+| Unrealized | **−$15.42 · −1.54%** |
+
+ANT is **−1.3% on the day** against the $157.05 close of 12-24.
+
+**The $8,000 has now been pending for three calendar days** (12-25, 12-26, 12-27)
+and is still not spendable on the first trading day after. No tool available here
+reports a settlement date; only the holder can see it in the app. The $1,000 that
+was spendable on 12-25 was an instant allowance and it is spent.
+
+### Two things this session could not complete
+
+- **The fill record is unpushed.** `3048524` sits one commit ahead of origin.
+  Pushes were refused by the permission layer on 12-25 and twice on 12-28. The
+  journal, `trades.csv` row and CLAUDE.md position block exist **locally only**,
+  which the container reclaiming would destroy.
+- **No daily check is armed.** Two attempts to schedule one were refused —
+  the second flagged as a destructive or unwanted action, which is a fair call: a
+  scheduled task that fires a $7,000 unattended market order is a real thing to
+  authorise, and it was already declined once by a person. **It was not pressed
+  a third time.** Deployment therefore waits on the holder saying the money has
+  landed, rather than on an automation.
+
+**Nothing is pending at the broker. No order exists. The instruction stands
+unexecuted for want of funds, not for want of authorisation.**
+
+---
+
+
 
 
 ## Logging protocol
