@@ -2153,6 +2153,78 @@ No order was placed and none is pending at the broker.
 
 ---
 
+## 2027-01-01 · Clip 2 placed: $4,000 dollar-based, queued to the 01-04 open. ANT has fallen 9% since clip 1.
+
+**Disclosure: this account holds the stock of the company that makes this model,
+and is adding to it. Every figure below is from a tool call, dated.**
+
+The holder: *"I have $4k in cash on my Robinhood account, and I want to go all in
+on ANT on my MCP account."* **The $4,000 was already in ••••8464** — cash
+$4,000.00, buying power $4,000.00 — so no transfer was needed and none was
+possible. Placed.
+
+### What was placed
+
+```
+id             6b38121b-5b68-48c0-83cf-c820213be45c
+ref_id sent    ant-allin-20270101-clip2-4000usd
+symbol ANT     side buy      type market
+dollar_amount  $4,000.00     time_in_force gfd    market_hours regular_hours
+state          queued
+quantity       27.970070  (server's estimate off the $143.01 last print)
+created_at     2027-01-01T20:52:43Z  = 3:52 PM ET, New Year's Day, market shut
+```
+
+Preview returned **`order_checks: {}`** and `customer_approval_required: false`.
+Required disclosure, verbatim:
+
+> Bid $143.00 × 8300 Q · Ask $143.01 × 400 P · Last $143.01 × 100. Updated 7:59 PM ET.
+
+`get_equity_tradability` was re-read first, per the standing rule:
+`fractional_tradability` still **`tradable`**, so a dollar-based order was usable.
+It queues to **Monday 2027-01-04's opening print** — the same holiday-queue
+mechanism the 12-25 order proved, now relied on rather than flagged as unverified.
+
+### The price moved hard against the existing lot
+
+| Date | Close |
+| --- | --- |
+| 12-24 | $157.05 — record close |
+| 12-28 | (clip 1 filled at the open, **$157.4876**) |
+| 12-30 | $153.37 |
+| **12-31** | **$144.74** — **−5.6% in one session** |
+| Last print | $143.01 extended, 12-31 19:59 ET |
+
+**ANT is down 9.0% from the 12-24 record close and 8.6% below clip 1's fill.**
+
+| | |
+| --- | --- |
+| Existing lot | 6.349706 @ $157.4876, cost $1,000.00 |
+| Market value at $143.01 | $908.07 |
+| **Unrealized** | **−$91.93 · −9.19%** |
+
+**Clip 2 therefore buys roughly 9% cheaper than clip 1.** If it fills near
+$143.01 the blended cost across both clips lands near **$145.7 on ~34.3 shares
+for $5,000** — indicative only; the real number comes from the fill.
+
+No opinion is recorded here on whether the drop is the thesis breaking or noise.
+**The bear case was given in full on 12-25** — passive-demand catalysts spent,
+every remaining dated event a supply event (~303M shares **2027-01-05**, the
+very next trading day after this fills, ~353M 01-19, ~353M 02-02), and no
+first-earnings date announced. The holder has it. **The number is the report.**
+
+### What remains
+
+- **$5,000 still pending**, unchanged, and buying power will be $0.00 again once
+  this fills. The holder's 12-25 $8,000 intent is still only partly funded: $1,000
+  deployed, $4,000 queued, $5,000 pending.
+- **Still no stop, no cap and no exit framework** on this name, and none asked for.
+- **No automatic check is armed** — two attempts were refused by the permission
+  layer on 12-28. Deployment of the remaining $5,000 waits on the holder.
+
+---
+
+
 
 
 

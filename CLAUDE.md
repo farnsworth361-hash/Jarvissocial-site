@@ -30,59 +30,64 @@ unfunded from 2026-09-08 and **unimplementable** from 2026-09-10, when a live
 order revealed this account rejects multi-leg options orders and therefore cannot
 place the debit verticals the Convexity sleeve is built from.
 
-**CURRENT POSITION: 6.349706 ANT @ $157.4876 average, cost $1,000.00 (verified
-2026-12-28).** Cash $0.00 · buying power $0.00 · **pending deposits $8,000.00**.
-100% of the reachable account is in ANT. No option positions, no open orders.
+**CURRENT POSITION: 6.349706 ANT @ $157.4876, cost $1,000.00, plus a QUEUED
+$4,000 BUY (verified 2027-01-01).** Cash $4,000.00 -> committed · pending deposits
+$5,000.00. No option positions.
 
-**Holder instruction 2026-12-25: "I want to go $8000 long on Antropic" [sic], then
-"All in on anthropic" when told only $1,000 was spendable.** Clip 1 is done; the
-other $8,000 is not yet reachable.
+**Holder instructions:** 2026-12-25 "$8000 long on Antropic" then "All in on
+anthropic"; 2027-01-01 "$4k in cash ... go all in on ANT on my MCP account."
+Funding has arrived piecemeal, so the all-in has been filled in clips.
 
-**Clip 1 FILLED:** order `6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4`, BUY ANT, market,
-dollar-based $1,000.00, gfd/regular_hours. Placed 2026-12-25T18:28:31Z on
-Christmas Day with the market shut; **filled 2026-12-28T14:30:00.796Z at the
-opening print, $157.4876, $0.00 fees**, in two executions (6.000000 + 0.349706).
+**Clip 1 FILLED:** `6b2eb5cf-49ab-4d73-9472-6dbefc5dd1c4`, dollar-based $1,000.00
+market, gfd/regular_hours. Placed 2026-12-25T18:28:31Z with the market shut;
+**filled 2026-12-28T14:30:00.796Z at the opening print, $157.4876, $0.00 fees**,
+in two executions (6.000000 + 0.349706).
 
-Two facts this proved, both previously unverified here:
+**Clip 2 QUEUED:** `6b38121b-5b68-48c0-83cf-c820213be45c`, dollar-based $4,000.00
+market, gfd/regular_hours, placed 2027-01-01T20:52:43Z on New Year's Day with the
+market shut. **State `queued` for the 2027-01-04 open**; server estimated
+27.970070 shares off the $143.01 last print. **Verify the fill before quoting an
+average.** If it fills near $143 the blend is roughly **$145.7 on ~34.3 shares for
+$5,000** — indicative only.
 
-- **A `gfd` order placed on a market holiday DOES carry to the next session** —
-  it sat through Christmas and the weekend, 2.8 days, and filled at Monday's
-  open. The journal previously had only an overnight precedent.
-- **A dollar-based order deploys the exact sum**: $1,000.00 in, no remainder.
+Two facts clip 1 proved, now relied on:
 
-**$5,000 pending, NONE of it spendable (verified 2026-12-28, after the holder's
-cancellations).** `pending_deposits` jumped $8,000 -> **$28,000** inside ten
-minutes with no action from this session, which has no means to move money. The
-holder confirmed it was wrong — **"It was only supposed to be $5k"** — and
-cancelled the unintended transfers in the app; the figure now reads **$5,000.00**.
+- **A `gfd` order placed on a market holiday DOES carry to the next session** — it
+  sat through Christmas and the weekend, 2.8 days, and filled at Monday's open.
+- **A dollar-based order deploys the exact sum**: $1,000.00 in, no remainder. It
+  must be a `market` order, so it fills at the open, whatever the open is.
 
-**The original $8,000 was cancelled with them.** Total inbound is $5,000, not
-$13,000: the money behind the 12-25 "$8,000 long / all in" instruction is gone
-unless the holder re-initiates it. Buying power has been **$0.00** throughout.
+**ANT FELL 9% BETWEEN THE CLIPS.** Record close $157.05 on 12-24; $153.37 on
+12-30; **$144.74 on 12-31, −5.6% in one session**; $143.01 extended. The existing
+lot is **−$91.93 / −9.19%**. Clip 2 buys ~9% cheaper than clip 1. **Report the
+number; do not narrate it as working or failing.**
+
+**$5,000 still pending** and buying power returns to $0.00 once clip 2 fills. The
+12-25 $8,000 intent is partly funded: $1,000 in, $4,000 queued, $5,000 pending.
 
 **THIS SESSION CANNOT DEPOSIT, WITHDRAW OR TRANSFER.** The Robinhood server's only
 banking tools are `get_bank_accounts` and `get_banking_transactions`, both
-read-only, and `get_bank_accounts` returns an **empty list** — there is no
-Robinhood checking or savings on this account. Funding comes from an external
-linked bank that no tool here can see or act on. **Only the holder can deposit, in
-the app.** Do not search for a transfer tool; there isn't one.
+read-only, and `get_bank_accounts` returns an **empty list**. Only the holder can
+deposit, in the app. Do not search for a transfer tool; there isn't one.
 
-**`human_must_approve_trades` `updated_at` moved from 2026-08-26 to
-2026-12-28T16:58:01Z** — rewritten three minutes after the broker refused this
-session's $7,000 order. **The value is still `false`.** This session cannot change
-it. If it ever reads `true`, orders from here will wait on the holder's approval
-in the app instead of executing. A further holder instruction
-on 2026-12-28 ("Put $7k long on ant") was **REFUSED BY THE BROKER**:
-`review_equity_order` returned `EQUITY_NOT_ENOUGH_BP_DOLLAR_BASED`, deposit
-required $7,000.00. Nothing was placed and no order is pending.
+**A deposit anomaly on 2026-12-28:** `pending_deposits` jumped $8,000 -> $28,000
+with no action from this session. The holder said **"It was only supposed to be
+$5k"** and cancelled the extras in the app — **the original $8,000 went with
+them.** Surfacing the jump fast, while ACH transfers were still cancellable, was
+this session's only useful contribution; it could not cancel, reverse or itemise
+anything.
 
-**NO DAILY CHECK IS ARMED.** Two attempts to schedule one were refused by the
-permission layer. Deployment waits on the holder. When buying power appears:
-`get_equity_tradability` FIRST (the fractional flag is volatile), then a
-dollar-based market buy for the full buying power, new ref_id.
+**`human_must_approve_trades` reads `false`**, `updated_at` rewritten
+2026-12-28T16:58:01Z. Only the holder can change it. If it ever reads `true`,
+orders from here wait on their approval in the app instead of executing.
 
-**Review before placing, always** — the broker's pre-trade check names an
-unfunded order exactly, before any live order call.
+**NO AUTOMATIC CHECK IS ARMED.** Two attempts to schedule one were refused by the
+permission layer, the second as a destructive or unwanted action. Deployment of
+the remaining $5,000 waits on the holder.
+
+**Review before placing, always** — on 2026-12-28 a $7,000 order was refused by
+`review_equity_order` with `EQUITY_NOT_ENOUGH_BP_DOLLAR_BASED` before any live
+order call.
 
 **The ANT position was sold on 2026-12-10 by an agentic order this session did
 not place.** Order `6b19c3da-b837-4c7f-a6e4-3b2951d7b026`: sell 26 ANT, market,
